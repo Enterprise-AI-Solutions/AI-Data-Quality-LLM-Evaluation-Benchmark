@@ -138,8 +138,6 @@ No paid API is required.
 
 No model API key is required.
 
-No machine-learning framework is required.
-
 ---
 
 ## Repository Structure
@@ -220,7 +218,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### macOS/Linux
+### macOS/Linux/VSCode
 
 ```bash
 source .venv/bin/activate
