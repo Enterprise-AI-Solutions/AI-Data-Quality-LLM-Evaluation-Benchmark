@@ -130,9 +130,9 @@ Quality Reports
 - Pydantic
 - pytest
 - JSON
-- JSONL
-- CSV
-- Markdown
+
+
+
 
 No paid API is required.
 
@@ -155,7 +155,7 @@ AI-Data-Quality-LLM-Evaluation-Benchmark/
 │   ├── evaluation_cases.jsonl
 │   ├── evaluator_1.jsonl
 │   └── evaluator_2.jsonl
-│
+|
 ├── rubrics/
 │   └── evaluation_rubric.json
 │
@@ -419,7 +419,7 @@ The tests cover:
 .\scripts\run_pipeline.ps1
 ```
 
-## macOS/Linux
+## macOS/Linux/VSCode
 
 Make the script executable:
 
@@ -577,29 +577,6 @@ The project demonstrates the ability to:
 - generate quality reports.
 
 ---
-
-# Suggested CV Description
-
-**AI Data Quality & LLM Response Evaluation Benchmark**
-
-Built a Python-based AI evaluation and annotation QA
-workflow covering LLM response quality, instruction
-following, and structured JSON outputs. Implemented
-rubric-based scoring, hallucination and factuality review,
-Pydantic annotation validation, evaluator agreement
-analysis, disagreement detection, adjudication queues, and
-automated quality reporting.
-
----
-
-# Suggested Portfolio Description
-
-Designed an end-to-end AI response evaluation workflow for
-human annotation and data-quality analysis. The project
-validates evaluation records, applies weighted quality
-rubrics, analyzes error patterns, measures evaluator
-agreement, identifies disagreements, and generates
-adjudication queues and quality reports.
 
 ---
 
