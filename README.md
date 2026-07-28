@@ -612,8 +612,6 @@ Potential extensions include:
 - RAG factuality evaluation;
 - citation correctness evaluation;
 - multilingual response evaluation;
-- image-description QA as a separate project;
-- agent trajectory evaluation as a separate project.
 
 ---
 
