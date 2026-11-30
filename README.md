@@ -6,7 +6,7 @@ Technical articles related to AI response quality, hallucination evaluation and 
 
 - [Why Your AI Is Confidently Wrong — And What You Can Do About It — Medium](https://medium.com/@goodgentleman918/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-73cbe2fc9bc7)
 
-- [Why Your AI Is Confidently Wrong — And What You Can Do About It — DEV.to]([https://dev.to/goodgentleman918_1f17b099/building-an-industrial-image-annotation-qa-pipeline-with-python-4lh1](https://dev.to/goodgentleman918_1f17b099/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-3dol))
+- [Why Your AI Is Confidently Wrong — And What You Can Do About It — DEV.to](https://dev.to/goodgentleman918_1f17b099/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-3dol)
 
 A lightweight Python-based benchmark demonstrating practical
 AI response evaluation, annotation quality assurance,
