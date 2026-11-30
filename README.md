@@ -1,5 +1,13 @@
 # AI Data Quality & LLM Response Evaluation Benchmark
 
+## Articles and Project Write-ups
+
+Technical articles related to AI response quality, hallucination evaluation and data quality:
+
+- [Why Your AI Is Confidently Wrong — And What You Can Do About It — Medium](https://medium.com/@goodgentleman918/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-73cbe2fc9bc7)
+
+- [Building an Industrial Equipment Image Annotation QA Pipeline with Python — DEV.to](https://dev.to/goodgentleman918_1f17b099/building-an-industrial-image-annotation-qa-pipeline-with-python-4lh1)
+
 A lightweight Python-based benchmark demonstrating practical
 AI response evaluation, annotation quality assurance,
 structured-data validation, evaluator agreement analysis,
