@@ -134,9 +134,9 @@ Quality Reports
 ## Technology Stack
 
 - Python 3.12
-- pandas
+- Pandas
 - Pydantic
-- pytest
+- Pytest
 - JSON
 
 
