@@ -2,7 +2,7 @@
 
 ## n8n Workflow Template: Dual-Judge LLM Evaluation Gatekeeper
 
-This repository now includes a production-ready **n8n workflow template** ([`workflow.json`](./workflow.json) | full cluster & webhook guide: [`N8N-TEMPLATE-README.md`](./N8N-TEMPLATE-README.md)) built directly on this benchmark's weighted rubric and 10-class error taxonomy:
+This repository now includes a production-ready **n8n workflow template** ([`workflow.json`](./workflow.json) | full cluster & webhook guide: [`N8N-TEMPLATE-README.md`](./N8N-TEMPLATE-README.md) | [YouTube Walkthrough](https://www.youtube.com/watch?v=9DPwBAoQouw)) built directly on this benchmark's weighted rubric and 10-class error taxonomy:
 
 - **1-Click Zero-Credential Testing (`dry_run_mode: true`):** Import [`workflow.json`](./workflow.json) into n8n (`v3.4.5+`) and click **Execute** immediately to run 3 built-in benchmark cases (`LLM-001`, `LLM-002`, `LLM-003`) via `Simulated Dual-Judge Baseline`.
 - **Dual-Judge Inter-Evaluator Agreement (Live Mode):** Set `dry_run_mode: false` in `Cluster 1 -> Set Configuration Fields` to evaluate responses independently with **Groq Cloud (`llama-3.3-70b-versatile`)** + **Ollama Local (`llama3.2`)** + an optional **Hugging Face (`Qwen/Qwen2.5-7B-Instruct`)** tie-breaker judge.

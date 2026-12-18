@@ -4,6 +4,8 @@
 
 Built on the open-source [AI-Data-Quality-LLM-Evaluation-Benchmark](https://github.com/Enterprise-AI-Solutions/AI-Data-Quality-LLM-Evaluation-Benchmark) and designed for **n8n v3.4.5+** with **1-click zero-credential testing** (`dry_run_mode: true` by default).
 
+- **YouTube Walkthrough:** [Watch Full Demo (6 min)](https://www.youtube.com/watch?v=9DPwBAoQouw)
+
 ---
 
 ## Why This Template Is Unique
