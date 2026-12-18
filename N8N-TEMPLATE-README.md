@@ -1,4 +1,4 @@
-# n8n AI Data Quality & Dual-Judge LLM Evaluation Gatekeeper
+# n8n + Ollama + Groq + Hugging Face + Google Sheets | AI Data Quality & Dual-Judge LLM Evaluation Gatekeeper
 
 **A production-ready n8n workflow for dual-judge LLM evaluation (Groq + Ollama + optional Hugging Face), weighted rubric scoring, inter-judge agreement & 10-class error taxonomy routing, Google Sheets adjudication queuing, and closed-loop human calibration.**
 
