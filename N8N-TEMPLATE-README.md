@@ -1,5 +1,13 @@
 # n8n + Ollama + Groq + Hugging Face + Google Sheets | AI Data Quality & Dual-Judge LLM Evaluation Gatekeeper
 
+[![n8n](https://img.shields.io/badge/n8n-v3.4.5%2B-EA4B71?logo=n8n&logoColor=white)](./workflow.json)
+[![Ollama](https://img.shields.io/badge/Ollama-llama3.2-111827?logo=ollama&logoColor=white)](https://ollama.com/library/llama3.2)
+[![Groq](https://img.shields.io/badge/Groq-llama--3.3--70b-F55036)](https://console.groq.com/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Qwen2.5--7B-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
+[![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Adjudication%20Queue-34A853?logo=googlesheets&logoColor=white)](./workflow.json)
+[![YouTube](https://img.shields.io/badge/YouTube-Walkthrough-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=9DPwBAoQouw)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](#license)
+
 **A production-ready n8n workflow for dual-judge LLM evaluation (Groq + Ollama + optional Hugging Face), weighted rubric scoring, inter-judge agreement & 10-class error taxonomy routing, Google Sheets adjudication queuing, and closed-loop human calibration.**
 
 Built on the open-source [AI-Data-Quality-LLM-Evaluation-Benchmark](https://github.com/Enterprise-AI-Solutions/AI-Data-Quality-LLM-Evaluation-Benchmark) and designed for **n8n v3.4.5+** with **1-click zero-credential testing** (`dry_run_mode: true` by default).
@@ -132,6 +140,8 @@ Built by **Tahir Shad** — Solutions Architect with 15+ years of enterprise arc
 
 - GitHub Benchmark Repo: [AI-Data-Quality-LLM-Evaluation-Benchmark](https://github.com/Enterprise-AI-Solutions/AI-Data-Quality-LLM-Evaluation-Benchmark)
 - Companion Notion Database Guide: [NOTION-TEMPLATE-GUIDE.md](./NOTION-TEMPLATE-GUIDE.md)
+
+*Please support, share feedback, and star the GitHub repository if you find this workflow helpful—suggestions for future templates are always welcome!*
 
 ## License
 

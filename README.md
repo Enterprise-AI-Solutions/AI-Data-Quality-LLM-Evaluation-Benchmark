@@ -1,13 +1,21 @@
 # AI Data Quality & LLM Response Evaluation Benchmark
 
+[![n8n](https://img.shields.io/badge/n8n-v3.4.5%2B-EA4B71?logo=n8n&logoColor=white)](./workflow.json)
+[![Ollama](https://img.shields.io/badge/Ollama-llama3.2-111827?logo=ollama&logoColor=white)](https://ollama.com/library/llama3.2)
+[![Groq](https://img.shields.io/badge/Groq-llama--3.3--70b-F55036)](https://console.groq.com/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Qwen2.5--7B-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
+[![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Adjudication%20Queue-34A853?logo=googlesheets&logoColor=white)](./N8N-TEMPLATE-README.md)
+[![YouTube](https://img.shields.io/badge/YouTube-Walkthrough-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=9DPwBAoQouw)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](./LICENSE)
+
 ## n8n Workflow Template: Dual-Judge LLM Evaluation Gatekeeper
 
-This repository now includes a production-ready **n8n workflow template** ([`workflow.json`](./workflow.json) | full cluster & webhook guide: [`N8N-TEMPLATE-README.md`](./N8N-TEMPLATE-README.md) | [YouTube Walkthrough](https://www.youtube.com/watch?v=9DPwBAoQouw)) built directly on this benchmark's weighted rubric and 10-class error taxonomy:
+This repository includes a production-ready **n8n workflow template** ([`workflow.json`](./workflow.json) | full setup & webhook guide: [`N8N-TEMPLATE-README.md`](./N8N-TEMPLATE-README.md) | [YouTube Walkthrough](https://www.youtube.com/watch?v=9DPwBAoQouw)) built directly on this benchmark's weighted rubric and 10-class error taxonomy:
 
-- **1-Click Zero-Credential Testing (`dry_run_mode: true`):** Import [`workflow.json`](./workflow.json) into n8n (`v3.4.5+`) and click **Execute** immediately to run 3 built-in benchmark cases (`LLM-001`, `LLM-002`, `LLM-003`) via `Simulated Dual-Judge Baseline`.
-- **Dual-Judge Inter-Evaluator Agreement (Live Mode):** Set `dry_run_mode: false` in `Cluster 1 -> Set Configuration Fields` to evaluate responses independently with **Groq Cloud (`llama-3.3-70b-versatile`)** + **Ollama Local (`llama3.2`)** + an optional **Hugging Face (`Qwen/Qwen2.5-7B-Instruct`)** tie-breaker judge.
-- **Weighted Rubric & 10-Class Taxonomy Routing:** Computes weighted scores (`Accuracy 35%`, `Relevance 25%`, `Completeness 20%`, `Instruction Following 20%`), inter-judge `judge_delta`, and routes low-confidence/split decisions or critical errors (`factual_error`, `hallucinated_entity`, `unsupported_claim`) to **Google Sheets** & structured alerts.
-- **Closed-Loop Human Adjudication Webhook (`POST /llm-eval-adjudicate`):** Captures human reviewer verdicts and outputs `golden_eval_record` calibration JSONL (`Compute Judge vs Human Diff`).
+- **1-Click Zero-Credential Testing (`dry_run_mode: true`):** Import [`workflow.json`](./workflow.json) into n8n (`v3.4.5+`) and click **Execute** immediately to run 3 built-in benchmark cases (`LLM-001`, `LLM-002`, `LLM-003`) via `Simulate Dual Judge Baseline`.
+- **Dual-Judge Inter-Evaluator Agreement (Live Mode):** Set `dry_run_mode: false` in `Configure Evaluation Settings` to evaluate responses independently with **Groq Cloud (`Post to Groq Cloud API` — `llama-3.3-70b-versatile`)** + **Ollama Local (`Post to Ollama API` — `llama3.2`)** + an optional **Hugging Face (`Post to Hugging Face API` — `Qwen/Qwen2.5-7B-Instruct`)** tie-breaker judge.
+- **Weighted Rubric & 10-Class Taxonomy Routing:** `Compute Agreement Metrics` calculates weighted scores (`Accuracy 35%`, `Relevance 25%`, `Completeness 20%`, `Instruction Following 20%`), inter-judge `score_delta`, and routes low-confidence/split decisions to `Queue Adjudication Data` / `Log Adjudication to Sheets` (**Google Sheets**) or critical errors (`factual_error`, `hallucination`, `schema_error`) to `Prepare Critical Error Alert`.
+- **Closed-Loop Human Adjudication Webhook (`POST /llm-eval-adjudicate`):** `Human Adjudication Trigger` captures human reviewer verdicts and `Compute Human Judge Difference` outputs `golden_eval_record` calibration JSONL.
 
 ## Articles and Project Write-ups
 
@@ -674,6 +682,18 @@ The benchmark compares evaluator labels, severity classifications, and rubric sc
 Cases with meaningful evaluator disagreement are automatically routed to a review queue for human adjudication.
 
 ![Disagreement cases routed for review](docs/images/Adjudication-Queue.png)
+
+---
+
+## About the Author
+
+Built by **Tahir Shad** — **Solutions Architect** with 15+ years of enterprise architecture experience across Manufacturing, Maintenance, CRM, and ERP systems, now building production Agentic AI, RAG evaluation, and human-in-the-loop QA workflows.
+
+- **YouTube Walkthrough:** [Watch Demo](https://www.youtube.com/watch?v=9DPwBAoQouw)
+- **Medium:** [Why Your AI Is Confidently Wrong](https://medium.com/@goodgentleman918/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-73cbe2fc9bc7)
+- **DEV.to:** [Why Your AI Is Confidently Wrong](https://dev.to/goodgentleman918_1f17b099/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-3dol)
+
+*Please support, share feedback, and star this repository if you find it helpful—suggestions for future templates and benchmarks are always welcome!*
 
 ---
 
