@@ -55,22 +55,20 @@ Out of the box, `Cluster 1 -> Set Configuration Fields` has `dry_run_mode: true`
 - **`Merge Live Judge Outputs`**: Combines Groq and Ollama responses by index.
 - **`Simulated Dual-Judge Baseline`**: Generates deterministic dual-judge baseline scores when `dry_run_mode` is `true`.
 
-### Cluster 3 — Inter-Judge Agreement, Weighted Rubric & Taxonomy Routing
+### Cluster 3 — Disagreement, Taxonomy, Gate & Google Sheets Queue
 - **`Compute Agreement & Taxonomy`**: Calculates weighted scores (`0.35 * accuracy + 0.25 * relevance + 0.20 * completeness + 0.20 * instruction_following`), `mean_score`, `judge_delta`, `agreement_status` (`high_agreement` vs. `split_decision`), and `needs_adjudication`.
-- **`If Adjudication Needed`**: Routes cases needing human review (`needs_adjudication === true`) to **Cluster 4** (`Set Adjudication Queue Data`) and clean cases to `If Critical Error`.
+- **`If Adjudication Needed`**: Routes cases needing human review (`needs_adjudication === true`) to `Set Adjudication Queue Data` and clean cases to `If Critical Error`.
 - **`If Critical Error`**: Checks if `primary_error` is `factual_error`, `hallucinated_entity`, or `unsupported_claim` to route to `Format Critical Error Alert` or `Set Auto-Passed Output`.
-
-### Cluster 4 — Adjudication Queue (Google Sheets) & Alerts
 - **`Set Adjudication Queue Data`**: Formats fields (`case_id`, `mean_score`, `judge_delta`, `primary_error`, `agreement_status`, `status`) for review.
 - **`Optional: Log to Google Sheets`** *(disabled by default)*: Appends flagged items to your Google Sheet adjudication queue. Enable and attach your Google Sheets OAuth2 credential + Document/Sheet ID when ready.
 - **`Set Auto-Passed Output`**: Emits clean, high-agreement responses (`auto_passed`).
 - **`Format Critical Error Alert`**: Emits structured alert payloads (`critical_error_alert`) ready for Slack, Teams, or email notification nodes.
 
-### Cluster 5 — Human Adjudication & Golden Dataset Calibration
+### Cluster 4 — Human Adjudication & Golden Dataset Calibration
 - **`Human Adjudication Webhook`**: `POST /llm-eval-adjudicate` (`responseMode: lastNode`) receives human reviewer verdicts (`case_id`, `judge_1_error`, `human_verified_error`, `human_score`, `human_notes`, `prompt`, `candidate_response`).
 - **`Compute Judge vs Human Diff`**: Computes `judge_agreed_with_human` and outputs a structured `golden_eval_record` ready for your dataset store (or Notion in the Pro edition—see [NOTION-TEMPLATE-GUIDE.md](./NOTION-TEMPLATE-GUIDE.md)).
 
-### Cluster 6 — Error Handling
+### Cluster 5 — Error Handling
 - **`When Error Occurs`**: Global workflow error trigger.
 - **`Set Error Alert Data`**: Captures `workflow_name`, `execution_id`, `failed_node`, and `error_message` for safe observability.
 
@@ -97,7 +95,7 @@ $body = @{
 Invoke-RestMethod -Uri "http://localhost:5678/webhook-test/llm-eval-intake" -Method Post -ContentType "application/json" -Body $body
 ```
 
-### 2. Test Human Adjudication Webhook (`Cluster 5 -> Human Adjudication Webhook`)
+### 2. Test Human Adjudication Webhook (`Cluster 4 -> Human Adjudication Webhook`)
 
 ```powershell
 $adj = @{
