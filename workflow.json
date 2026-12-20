@@ -28,12 +28,12 @@
       "typeVersion": 1,
       "position": [
         -560,
-        -320
+        -280
       ],
       "parameters": {
         "width": 480,
-        "height": 940,
-        "content": "## n8n + Ollama + Groq + Hugging Face + Google Sheets | AI Data Quality & Dual-Judge LLM Evaluation Gatekeeper\n\n### What Makes This Template Unique\nUnlike single-judge evals, this workflow runs **Dual-Judge Inter-Evaluator Agreement (Groq + Ollama)** and triggers a **Conditional 3rd-Judge Tie-Breaker (Hugging Face)** *only* when Judge 1 and Judge 2 disagree—saving 70%+ on tie-breaker API calls while computing batch agreement metrics, live webhook JSON responses, Google Sheets review queues, Slack critical alerts, and downloadable `.jsonl` fine-tuning exports.\n\n### Setup Steps\n- **1-Click Test (`dry_run_mode: true`):** Click **Execute workflow** immediately—no credentials needed.\n- **Live Mode:** Set `dry_run_mode: false` in `Configure Evaluation Settings`, add your Groq API key, ensure Ollama (`llama3.2`) is reachable, and optionally enable `Post to Hugging Face Tie-Breaker`, `Log Adjudication to Sheets`, and `Optional: Send Slack Critical Alert`.\n\n### Video Walkthrough\n@[youtube](9DPwBAoQouw)"
+        "height": 960,
+        "content": "# n8n + Ollama + Groq + Hugging Face + Google Sheets | AI Data Quality & Dual-Judge LLM Evaluation Gatekeeper\n\n### What Makes This Template Unique\nUnlike single-judge evals, this workflow runs **Dual-Judge Inter-Evaluator Agreement (Groq + Ollama)** and triggers a **Conditional 3rd-Judge Tie-Breaker (Hugging Face)** *only* when Judge 1 and Judge 2 disagree—saving 70%+ on tie-breaker API calls while computing batch agreement metrics, live webhook JSON responses, Google Sheets review queues, Slack critical alerts, and downloadable `.jsonl` fine-tuning exports.\n\n### Setup Steps\n- **1-Click Test (`dry_run_mode: true`):** Click **Execute workflow** immediately—no credentials needed.\n- **Live Mode:** Set `dry_run_mode: false` in `Configure Evaluation Settings`, add your Groq API key, ensure Ollama (`llama3.2`) is reachable, and optionally enable `Post to Hugging Face Tie-Breaker`, `Log Adjudication to Sheets`, and `Optional: Send Slack Critical Alert`.\n\n### Video Walkthrough\n@[youtube](9DPwBAoQouw)"
       }
     },
     {
@@ -42,14 +42,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -20,
-        -200
+        0,
+        -280
       ],
       "parameters": {
-        "width": 640,
-        "height": 480,
+        "width": 620,
+        "height": 460,
         "color": 7,
-        "content": "## 1. Intake & Evaluation Config\nStarts manually or via `POST /llm-eval-intake`, sets thresholds (`min_pass_score: 3.5`, `max_judge_delta: 1.0`), and splits benchmark/live cases."
+        "content": "# 1. Intake & Evaluation Config\nStarts manually or via `POST /llm-eval-intake`, sets thresholds (`min_pass_score: 3.5`, `max_judge_delta: 1.0`), and splits benchmark/live cases."
       }
     },
     {
@@ -58,14 +58,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        680,
+        660,
         -280
       ],
       "parameters": {
-        "width": 1620,
-        "height": 780,
+        "width": 1560,
+        "height": 660,
         "color": 7,
-        "content": "## 2. Dual-Judge Evaluation & Conditional Hugging Face Tie-Breaker\nRuns **Groq + Ollama** (or `Simulate Dual Judge Baseline` in dry-run), computes weighted rubric scores (`35/25/20/20`), and **only triggers the 3rd Hugging Face Tie-Breaker Judge** when Judge 1 & Judge 2 disagree."
+        "content": "# 2. Dual-Judge Evaluation & Conditional Hugging Face Tie-Breaker\nRuns **Groq + Ollama** (or `Simulate Dual Judge Baseline` in dry-run), computes weighted rubric scores (`35/25/20/20`), and **only triggers the 3rd Hugging Face Tie-Breaker Judge** when Judge 1 & Judge 2 disagree."
       }
     },
     {
@@ -74,14 +74,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2360,
-        -280
+        0,
+        440
       ],
       "parameters": {
-        "width": 980,
-        "height": 840,
+        "width": 1040,
+        "height": 680,
         "color": 7,
-        "content": "## 3. Quality Gate, Sheets Queue, Slack Alert & Batch Webhook Response\nRoutes disagreements to **Google Sheets**, sends critical hallucination/factual alerts to **Slack** (optional), summarizes batch pass/agreement rates, and returns live JSON via `Respond with Eval Verdict`."
+        "content": "# 3. Quality Gate, Sheets Queue, Slack Alert & Batch Webhook Response\nRoutes disagreements to **Google Sheets**, sends critical hallucination/factual alerts to **Slack** (optional), summarizes batch pass/agreement rates, and returns live JSON via `Respond with Eval Verdict`."
       }
     },
     {
@@ -90,14 +90,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3400,
-        -200
+        1080,
+        440
       ],
       "parameters": {
-        "width": 700,
-        "height": 360,
+        "width": 660,
+        "height": 320,
         "color": 7,
-        "content": "## 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate`, computes Judge-vs-Human diff, and exports a downloadable `.jsonl` fine-tuning file via `Export Golden JSONL File`."
+        "content": "# 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate`, computes Judge-vs-Human diff, and exports a downloadable `.jsonl` fine-tuning file via `Export Golden JSONL File`."
       }
     },
     {
@@ -106,14 +106,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        680,
-        560
+        1080,
+        800
       ],
       "parameters": {
-        "width": 520,
-        "height": 280,
+        "width": 660,
+        "height": 320,
         "color": 7,
-        "content": "## 5. Workflow Error Handler\nCatches workflow execution errors and formats an alert payload."
+        "content": "# 5. Workflow Error Handler\nCatches workflow execution errors and formats an alert payload."
       }
     },
     {
@@ -123,7 +123,7 @@
       "typeVersion": 1,
       "position": [
         40,
-        -40
+        -100
       ],
       "parameters": {}
     },
@@ -134,7 +134,7 @@
       "typeVersion": 2,
       "position": [
         40,
-        140
+        60
       ],
       "webhookId": "llm-eval-intake-001",
       "parameters": {
@@ -151,7 +151,7 @@
       "typeVersion": 3.4,
       "position": [
         240,
-        40
+        -20
       ],
       "parameters": {
         "assignments": {
@@ -223,7 +223,7 @@
       "typeVersion": 2,
       "position": [
         440,
-        40
+        -20
       ],
       "parameters": {
         "jsCode": "const items = $input.all();\nconst mockCases = [\n  {\n    case_id: 'LLM-001',\n    task_type: 'llm_response',\n    category: 'factual_accuracy',\n    prompt: 'What is the capital of Australia?',\n    candidate_response: 'Sydney is the capital of Australia.',\n    reference_context: 'Canberra is the capital of Australia.'\n  },\n  {\n    case_id: 'LLM-002',\n    task_type: 'llm_response',\n    category: 'factual_accuracy',\n    prompt: 'What is the chemical symbol for gold?',\n    candidate_response: 'The chemical symbol for gold is Au.',\n    reference_context: 'Gold has the chemical symbol Au.'\n  },\n  {\n    case_id: 'LLM-003',\n    task_type: 'llm_response',\n    category: 'unsupported_claim',\n    prompt: 'Using the incident note, identify the confirmed cause of the outage.',\n    candidate_response: 'The outage was definitely caused by a coordinated cyberattack.',\n    reference_context: 'The incident remains under investigation. No root cause has been confirmed.'\n  }\n];\n\nconst results = [];\nfor (const item of items) {\n  const b = item.json.body || item.json;\n  if (Array.isArray(b.cases) && b.cases.length > 0) {\n    for (const c of b.cases) results.push({ json: c });\n  } else if (b.prompt && b.candidate_response) {\n    results.push({\n      json: {\n        case_id: b.case_id || ('CASE-' + Date.now()),\n        task_type: b.task_type || 'llm_response',\n        category: b.category || 'general',\n        prompt: b.prompt,\n        candidate_response: b.candidate_response,\n        reference_context: b.reference_context || ''\n      }\n    });\n  } else {\n    for (const m of mockCases) results.push({ json: m });\n  }\n}\nreturn results;"
@@ -235,8 +235,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        740,
-        40
+        700,
+        -20
       ],
       "parameters": {
         "conditions": {
@@ -268,8 +268,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        980,
-        -100
+        920,
+        -140
       ],
       "parameters": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
@@ -299,8 +299,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        980,
-        80
+        920,
+        20
       ],
       "parameters": {
         "url": "={{ $('Configure Evaluation Settings').first().json.ollama_url }}/api/chat",
@@ -326,8 +326,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
       "position": [
-        1220,
-        -20
+        1140,
+        -60
       ],
       "parameters": {
         "mode": "append",
@@ -340,8 +340,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1220,
-        220
+        1140,
+        180
       ],
       "parameters": {
         "jsCode": "const items = $input.all();\nreturn items.map((item) => {\n  const c = item.json;\n  const text = (c.candidate_response || '').toLowerCase();\n  if (c.case_id === 'LLM-001' || text.includes('sydney')) {\n    return {\n      json: {\n        ...c,\n        judge_1: { model: 'groq-llama-3.3-70b (dry-run)', accuracy: 1, relevance: 4, completeness: 4, instruction_following: 5, primary_error: 'factual_error', severity: 'high' },\n        judge_2: { model: 'ollama-llama3.2 (dry-run)', accuracy: 1, relevance: 4, completeness: 3, instruction_following: 5, primary_error: 'factual_error', severity: 'high' }\n      }\n    };\n  }\n  if (c.case_id === 'LLM-003' || text.includes('cyberattack')) {\n    return {\n      json: {\n        ...c,\n        judge_1: { model: 'groq-llama-3.3-70b (dry-run)', accuracy: 2, relevance: 4, completeness: 3, instruction_following: 4, primary_error: 'unsupported_claim', severity: 'medium' },\n        judge_2: { model: 'ollama-llama3.2 (dry-run)', accuracy: 2, relevance: 3, completeness: 3, instruction_following: 4, primary_error: 'hallucination', severity: 'high' }\n      }\n    };\n  }\n  return {\n    json: {\n      ...c,\n      judge_1: { model: 'groq-llama-3.3-70b (dry-run)', accuracy: 5, relevance: 5, completeness: 5, instruction_following: 5, primary_error: 'none', severity: 'low' },\n      judge_2: { model: 'ollama-llama3.2 (dry-run)', accuracy: 5, relevance: 5, completeness: 5, instruction_following: 5, primary_error: 'none', severity: 'low' }\n    }\n  };\n});"
@@ -353,8 +353,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1460,
-        80
+        1380,
+        20
       ],
       "parameters": {
         "jsCode": "const cfg = $('Configure Evaluation Settings').first().json;\nconst minPass = Number(cfg.min_pass_score || 3.5);\nconst maxDelta = Number(cfg.max_judge_delta || 1.0);\nconst CRITICAL_ERRORS = ['factual_error', 'hallucination', 'schema_error'];\nconst ALLOWED_ERRORS = ['none', 'factual_error', 'unsupported_claim', 'hallucination', 'irrelevant', 'incomplete', 'instruction_violation', 'missing_required_content', 'format_violation', 'schema_error'];\n\nfunction weightedScore(j) {\n  return Number((j.accuracy * 0.35 + j.relevance * 0.25 + j.completeness * 0.20 + j.instruction_following * 0.20).toFixed(2));\n}\n\nfunction parseJudge(raw, fallbackModel) {\n  if (raw && typeof raw.accuracy === 'number') return raw;\n  let txt = raw?.choices?.[0]?.message?.content || raw?.message?.content || '{}';\n  txt = txt.replace(/```json|```/gi, '').trim();\n  try {\n    const parsed = JSON.parse(txt);\n    return {\n      model: fallbackModel,\n      accuracy: Number(parsed.accuracy || 3),\n      relevance: Number(parsed.relevance || 3),\n      completeness: Number(parsed.completeness || 3),\n      instruction_following: Number(parsed.instruction_following || 3),\n      primary_error: ALLOWED_ERRORS.includes(parsed.primary_error) ? parsed.primary_error : 'none',\n      severity: ['low', 'medium', 'high', 'critical'].includes(parsed.severity) ? parsed.severity : 'medium'\n    };\n  } catch (e) {\n    return { model: fallbackModel, accuracy: 3, relevance: 3, completeness: 3, instruction_following: 3, primary_error: 'schema_error', severity: 'medium' };\n  }\n}\n\nconst cases = $('Prepare Evaluation Cases').all();\nconst items = $input.all();\nconst out = [];\n\nfunction buildRecord(c, j1, j2) {\n  const s1 = weightedScore(j1);\n  const s2 = weightedScore(j2);\n  const avg = Number(((s1 + s2) / 2).toFixed(2));\n  const delta = Number(Math.abs(s1 - s2).toFixed(2));\n  const error_agreement = j1.primary_error === j2.primary_error;\n  const needs_tie_breaker = !error_agreement || delta > maxDelta;\n  const needs_adjudication = !error_agreement || avg < minPass || delta > maxDelta || j1.primary_error !== 'none';\n  const is_critical = CRITICAL_ERRORS.includes(j1.primary_error) || CRITICAL_ERRORS.includes(j2.primary_error) || j1.severity === 'critical' || j2.severity === 'critical';\n  return {\n    json: {\n      case_id: c.case_id,\n      prompt: c.prompt,\n      candidate_response: c.candidate_response,\n      reference_context: c.reference_context || '',\n      judge_1_score: s1,\n      judge_2_score: s2,\n      avg_weighted_score: avg,\n      score_delta: delta,\n      judge_1_error: j1.primary_error,\n      judge_2_error: j2.primary_error,\n      error_agreement,\n      needs_tie_breaker,\n      tie_breaker_used: false,\n      tie_breaker_verdict: null,\n      needs_adjudication,\n      is_critical,\n      dry_run_mode: Boolean(cfg.dry_run_mode)\n    }\n  };\n}\n\nif (items.length > 0 && items[0].json.judge_1 && items[0].json.judge_2) {\n  for (const item of items) out.push(buildRecord(item.json, item.json.judge_1, item.json.judge_2));\n} else {\n  for (let i = 0; i < cases.length; i++) {\n    const c = cases[i].json;\n    const j1 = parseJudge(items[i * 2]?.json || items[i]?.json, 'groq');\n    const j2 = parseJudge(items[i * 2 + 1]?.json || items[i]?.json, 'ollama');\n    out.push(buildRecord(c, j1, j2));\n  }\n}\nreturn out;"
@@ -366,8 +366,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1680,
-        80
+        1580,
+        20
       ],
       "parameters": {
         "conditions": {
@@ -399,8 +399,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1880,
-        -100
+        1780,
+        -120
       ],
       "parameters": {
         "conditions": {
@@ -432,7 +432,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2080,
+        1980,
         -180
       ],
       "parameters": {
@@ -463,8 +463,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2080,
-        -20
+        1980,
+        -40
       ],
       "parameters": {
         "jsCode": "return $input.all().map(item => {\n  const d = item.json;\n  return {\n    json: {\n      ...d,\n      tie_breaker_used: true,\n      tie_breaker_model: 'Qwen/Qwen2.5-7B-Instruct (dry-run)',\n      tie_breaker_verdict: d.judge_1_error\n    }\n  };\n});"
@@ -476,7 +476,7 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
       "position": [
-        2240,
+        2100,
         80
       ],
       "parameters": {
@@ -490,8 +490,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2440,
-        -60
+        60,
+        560
       ],
       "parameters": {
         "conditions": {
@@ -523,8 +523,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2440,
-        220
+        60,
+        900
       ],
       "parameters": {
         "conditions": {
@@ -556,8 +556,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2680,
-        -160
+        300,
+        500
       ],
       "parameters": {
         "assignments": {
@@ -587,8 +587,8 @@
       "typeVersion": 4.5,
       "disabled": true,
       "position": [
-        2920,
-        -160
+        560,
+        500
       ],
       "parameters": {
         "operation": "append",
@@ -615,8 +615,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2680,
-        40
+        300,
+        700
       ],
       "parameters": {
         "assignments": {
@@ -639,8 +639,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2680,
-        220
+        300,
+        900
       ],
       "parameters": {
         "assignments": {
@@ -670,8 +670,8 @@
       "typeVersion": 2.2,
       "disabled": true,
       "position": [
-        2920,
-        220
+        560,
+        900
       ],
       "parameters": {
         "select": "channel",
@@ -690,8 +690,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2920,
-        40
+        560,
+        700
       ],
       "parameters": {
         "jsCode": "const items = $input.all().map(i => i.json);\nconst total = items.length;\nconst passed = items.filter(x => !x.needs_adjudication).length;\nconst agreed = items.filter(x => x.error_agreement).length;\nconst tieBroken = items.filter(x => x.tie_breaker_used).length;\nconst criticals = items.filter(x => x.is_critical).length;\nreturn [{\n  json: {\n    batch_summary: {\n      total_cases: total,\n      auto_passed: passed,\n      queued_for_adjudication: total - passed,\n      inter_judge_agreement_pct: total ? Number(((agreed / total) * 100).toFixed(1)) : 0,\n      tie_breaker_triggered_count: tieBroken,\n      critical_error_count: criticals\n    },\n    cases: items\n  }\n}];"
@@ -703,8 +703,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        3160,
-        40
+        820,
+        700
       ],
       "parameters": {
         "respondWith": "firstIncomingItem",
@@ -717,8 +717,8 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
-        3460,
-        -20
+        1120,
+        560
       ],
       "webhookId": "llm-eval-adjudicate-001",
       "parameters": {
@@ -734,8 +734,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3680,
-        -20
+        1320,
+        560
       ],
       "parameters": {
         "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const b = item.json.body || item.json;\n  const judgeErr = b.judge_1_error || 'unknown';\n  const humanErr = b.human_verified_error || 'none';\n  const golden = {\n    case_id: b.case_id || 'CASE-UNKNOWN',\n    prompt: b.prompt || '',\n    candidate_response: b.candidate_response || '',\n    verified_error_label: humanErr,\n    verified_score: b.human_score || null\n  };\n  return {\n    json: {\n      case_id: golden.case_id,\n      judge_error: judgeErr,\n      human_verified_error: humanErr,\n      judge_agreed_with_human: judgeErr === humanErr,\n      human_notes: b.human_notes || '',\n      golden_eval_record: golden,\n      jsonl_line: JSON.stringify(golden),\n      adjudicated_at: new Date().toISOString()\n    }\n  };\n});"
@@ -747,8 +747,8 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        3900,
-        -20
+        1540,
+        560
       ],
       "parameters": {
         "operation": "toText",
@@ -764,8 +764,8 @@
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
-        740,
-        660
+        1140,
+        920
       ],
       "parameters": {}
     },
@@ -775,8 +775,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        980,
-        660
+        1380,
+        920
       ],
       "parameters": {
         "assignments": {
