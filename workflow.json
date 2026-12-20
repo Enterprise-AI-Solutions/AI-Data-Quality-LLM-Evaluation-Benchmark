@@ -97,7 +97,7 @@
         "width": 680,
         "height": 360,
         "color": 7,
-        "content": "# 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate` (`case_id`, `judge_1_error` = Judge 1's primary error label, `human_verified_error`, `human_score`), computes Judge-vs-Human agreement, and outputs a downloadable **`golden_eval_calibration.jsonl`** binary file via `Export Golden JSONL File`."
+        "content": "# 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate` (`case_id`, `judge_1_error`, optional `judge_2_error` / `tie_breaker_verdict`, `human_verified_error`, `human_score`), compares Judge 1, Judge 2 & Tie-Breaker against human truth, and outputs a downloadable **`golden_eval_calibration.jsonl`** file."
       }
     },
     {
@@ -738,7 +738,7 @@
         720
       ],
       "parameters": {
-        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const b = item.json.body || item.json;\n  const judgeErr = b.judge_1_error || 'unknown';\n  const humanErr = b.human_verified_error || 'none';\n  const golden = {\n    case_id: b.case_id || 'CASE-UNKNOWN',\n    prompt: b.prompt || '',\n    candidate_response: b.candidate_response || '',\n    verified_error_label: humanErr,\n    verified_score: b.human_score || null\n  };\n  return {\n    json: {\n      case_id: golden.case_id,\n      judge_error: judgeErr,\n      human_verified_error: humanErr,\n      judge_agreed_with_human: judgeErr === humanErr,\n      human_notes: b.human_notes || '',\n      golden_eval_record: golden,\n      jsonl_line: JSON.stringify(golden),\n      adjudicated_at: new Date().toISOString()\n    }\n  };\n});"
+        "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const b = item.json.body || item.json;\n  const j1Err = b.judge_1_error || 'unknown';\n  const j2Err = b.judge_2_error || null;\n  const tbErr = b.tie_breaker_verdict || null;\n  const humanErr = b.human_verified_error || 'none';\n  const golden = {\n    case_id: b.case_id || 'CASE-UNKNOWN',\n    prompt: b.prompt || '',\n    candidate_response: b.candidate_response || '',\n    verified_error_label: humanErr,\n    verified_score: b.human_score || null\n  };\n  return {\n    json: {\n      case_id: golden.case_id,\n      judge_1_error: j1Err,\n      judge_2_error: j2Err,\n      tie_breaker_verdict: tbErr,\n      human_verified_error: humanErr,\n      judge_1_agreed_with_human: j1Err === humanErr,\n      judge_2_agreed_with_human: j2Err ? j2Err === humanErr : null,\n      tie_breaker_agreed_with_human: tbErr ? tbErr === humanErr : null,\n      human_notes: b.human_notes || '',\n      golden_eval_record: golden,\n      jsonl_line: JSON.stringify(golden),\n      adjudicated_at: new Date().toISOString()\n    }\n  };\n});"
       }
     },
     {
