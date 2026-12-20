@@ -97,7 +97,7 @@
         "width": 680,
         "height": 360,
         "color": 7,
-        "content": "# 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate`, computes Judge-vs-Human diff, and exports a downloadable `.jsonl` fine-tuning file via `Export Golden JSONL File`."
+        "content": "# 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate` (`case_id`, `judge_1_error` = Judge 1's primary error label, `human_verified_error`, `human_score`), computes Judge-vs-Human agreement, and outputs a downloadable **`golden_eval_calibration.jsonl`** binary file via `Export Golden JSONL File`."
       }
     },
     {
