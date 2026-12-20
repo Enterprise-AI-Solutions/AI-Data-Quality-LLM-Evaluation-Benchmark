@@ -62,7 +62,7 @@
         -280
       ],
       "parameters": {
-        "width": 1560,
+        "width": 1720,
         "height": 660,
         "color": 7,
         "content": "# 2. Dual-Judge Evaluation & Conditional Hugging Face Tie-Breaker\nRuns **Groq + Ollama** (or `Simulate Dual Judge Baseline` in dry-run), computes weighted rubric scores (`35/25/20/20`), and **only triggers the 3rd Hugging Face Tie-Breaker Judge** when Judge 1 & Judge 2 disagree."
@@ -75,11 +75,11 @@
       "typeVersion": 1,
       "position": [
         0,
-        440
+        540
       ],
       "parameters": {
-        "width": 1040,
-        "height": 680,
+        "width": 1080,
+        "height": 720,
         "color": 7,
         "content": "# 3. Quality Gate, Sheets Queue, Slack Alert & Batch Webhook Response\nRoutes disagreements to **Google Sheets**, sends critical hallucination/factual alerts to **Slack** (optional), summarizes batch pass/agreement rates, and returns live JSON via `Respond with Eval Verdict`."
       }
@@ -90,12 +90,12 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1080,
-        440
+        1120,
+        540
       ],
       "parameters": {
-        "width": 660,
-        "height": 320,
+        "width": 680,
+        "height": 360,
         "color": 7,
         "content": "# 4. Human Adjudication & Golden JSONL Export\nReceives human verdicts at `POST /llm-eval-adjudicate`, computes Judge-vs-Human diff, and exports a downloadable `.jsonl` fine-tuning file via `Export Golden JSONL File`."
       }
@@ -106,11 +106,11 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1080,
-        800
+        1120,
+        940
       ],
       "parameters": {
-        "width": 660,
+        "width": 680,
         "height": 320,
         "color": 7,
         "content": "# 5. Workflow Error Handler\nCatches workflow execution errors and formats an alert payload."
@@ -476,7 +476,7 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
       "position": [
-        2100,
+        2200,
         80
       ],
       "parameters": {
@@ -491,7 +491,7 @@
       "typeVersion": 2.2,
       "position": [
         60,
-        560
+        740
       ],
       "parameters": {
         "conditions": {
@@ -524,7 +524,7 @@
       "typeVersion": 2.2,
       "position": [
         60,
-        900
+        1040
       ],
       "parameters": {
         "conditions": {
@@ -556,8 +556,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        300,
-        500
+        320,
+        680
       ],
       "parameters": {
         "assignments": {
@@ -587,8 +587,8 @@
       "typeVersion": 4.5,
       "disabled": true,
       "position": [
-        560,
-        500
+        600,
+        680
       ],
       "parameters": {
         "operation": "append",
@@ -615,8 +615,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        300,
-        700
+        320,
+        860
       ],
       "parameters": {
         "assignments": {
@@ -639,8 +639,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        300,
-        900
+        320,
+        1040
       ],
       "parameters": {
         "assignments": {
@@ -670,8 +670,8 @@
       "typeVersion": 2.2,
       "disabled": true,
       "position": [
-        560,
-        900
+        600,
+        1040
       ],
       "parameters": {
         "select": "channel",
@@ -690,8 +690,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        560,
-        700
+        600,
+        860
       ],
       "parameters": {
         "jsCode": "const items = $input.all().map(i => i.json);\nconst total = items.length;\nconst passed = items.filter(x => !x.needs_adjudication).length;\nconst agreed = items.filter(x => x.error_agreement).length;\nconst tieBroken = items.filter(x => x.tie_breaker_used).length;\nconst criticals = items.filter(x => x.is_critical).length;\nreturn [{\n  json: {\n    batch_summary: {\n      total_cases: total,\n      auto_passed: passed,\n      queued_for_adjudication: total - passed,\n      inter_judge_agreement_pct: total ? Number(((agreed / total) * 100).toFixed(1)) : 0,\n      tie_breaker_triggered_count: tieBroken,\n      critical_error_count: criticals\n    },\n    cases: items\n  }\n}];"
@@ -703,8 +703,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        820,
-        700
+        860,
+        860
       ],
       "parameters": {
         "respondWith": "firstIncomingItem",
@@ -717,8 +717,8 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
-        1120,
-        560
+        1160,
+        720
       ],
       "webhookId": "llm-eval-adjudicate-001",
       "parameters": {
@@ -734,8 +734,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1320,
-        560
+        1380,
+        720
       ],
       "parameters": {
         "jsCode": "const items = $input.all();\nreturn items.map(item => {\n  const b = item.json.body || item.json;\n  const judgeErr = b.judge_1_error || 'unknown';\n  const humanErr = b.human_verified_error || 'none';\n  const golden = {\n    case_id: b.case_id || 'CASE-UNKNOWN',\n    prompt: b.prompt || '',\n    candidate_response: b.candidate_response || '',\n    verified_error_label: humanErr,\n    verified_score: b.human_score || null\n  };\n  return {\n    json: {\n      case_id: golden.case_id,\n      judge_error: judgeErr,\n      human_verified_error: humanErr,\n      judge_agreed_with_human: judgeErr === humanErr,\n      human_notes: b.human_notes || '',\n      golden_eval_record: golden,\n      jsonl_line: JSON.stringify(golden),\n      adjudicated_at: new Date().toISOString()\n    }\n  };\n});"
@@ -747,8 +747,8 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        1540,
-        560
+        1600,
+        720
       ],
       "parameters": {
         "operation": "toText",
@@ -764,8 +764,8 @@
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
-        1140,
-        920
+        1180,
+        1080
       ],
       "parameters": {}
     },
@@ -775,8 +775,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1380,
-        920
+        1440,
+        1080
       ],
       "parameters": {
         "assignments": {
