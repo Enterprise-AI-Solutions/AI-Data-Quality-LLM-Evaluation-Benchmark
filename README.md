@@ -202,15 +202,14 @@ AI-Data-Quality-LLM-Evaluation-Benchmark/
 │   ├── ERROR_TAXONOMY.md
 │   └── PROJECT_EXPLANATION.md
 │
-├── n8n-template/              # Separate approved n8n workflow template (#25627)
-│   ├── README.md
-│   ├── workflow.json
-│   └── assets/
-│       └── template2_approved_blink.gif
+├── run_pipeline.ps1
+├── run_pipeline.sh
 │
-└── scripts/
-    ├── run_pipeline.ps1
-    └── run_pipeline.sh
+└── n8n-template/              # Separate approved n8n workflow template (#25627)
+    ├── README.md
+    ├── workflow.json
+    └── assets/
+        └── template2_approved_blink.gif
 ```
 
 ---
@@ -441,7 +440,7 @@ The tests cover:
 ## Windows PowerShell
 
 ```powershell
-.\scripts\run_pipeline.ps1
+.\run_pipeline.ps1
 ```
 
 ## macOS/Linux/VSCode
@@ -449,13 +448,13 @@ The tests cover:
 Make the script executable:
 
 ```bash
-chmod +x scripts/run_pipeline.sh
+chmod +x run_pipeline.sh
 ```
 
 Run:
 
 ```bash
-./scripts/run_pipeline.sh
+./run_pipeline.sh
 ```
 
 ---
