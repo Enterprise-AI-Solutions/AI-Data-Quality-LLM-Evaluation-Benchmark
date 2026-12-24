@@ -11,9 +11,13 @@
 
 ![Dual-Judge LLM Eval Gatekeeper — Approved on n8n](./assets/template2_approved_blink.gif)
 
+### 25-Second Autoplaying Demo
+
+![25s Autoplaying Demo — Dual-Judge LLM Eval Gatekeeper](./assets/template2_promo_25s_autoplay.gif)
+
 **Live on n8n:** [https://n8n.io/workflows/25627](https://n8n.io/workflows/25627)  
 **Full Walkthrough Video:** [https://youtu.be/gf3cLLnCIgQ](https://youtu.be/gf3cLLnCIgQ)  
-**25s Muted Promo Video (MP4):** [template2_promo_25s_muted.mp4](./assets/template2_promo_25s_muted.mp4)  
+**25s Muted Demo Video (MP4 Download):** [template2_promo_25s_muted.mp4](./assets/template2_promo_25s_muted.mp4)  
 **Blog Write-Ups (Standalone Template #2):** [DEV.to](https://dev.to/goodgentleman918_1f17b099/dual-judge-llm-evaluation-gatekeeper-approved-free-n8n-template-25627-5p0) | [Medium](https://medium.com/@goodgentleman918/dual-judge-llm-evaluation-gatekeeper-approved-free-n8n-template-25627-5367be9c1640)  
 **Original Python Benchmark:** [Repository Root README](../README.md) ([DEV.to Parent](https://dev.to/goodgentleman918_1f17b099/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-3dol) | [Medium Parent](https://medium.com/@goodgentleman918/why-your-ai-is-confidently-wrong-and-what-you-can-do-about-it-73cbe2fc9bc7))
 
