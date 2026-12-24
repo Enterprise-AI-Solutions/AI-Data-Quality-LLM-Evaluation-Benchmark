@@ -626,16 +626,18 @@ the performance of any AI model.
 
 # Future Extensions
 
-Potential extensions include:
+Potential extensions, where to place them in this repository, supported file formats, and the existing files they build on:
 
-- 40–60 evaluation cases;
-- additional evaluator annotations;
-- Hugging Face dataset publishing;
-- Label Studio integration;
-- local model candidate-response generation;
-- RAG factuality evaluation;
-- citation correctness evaluation;
-- multilingual response evaluation;
+| Future Extension | Where to Add in Repo | Supported File Formats | Existing File It Builds On |
+| :--- | :--- | :--- | :--- |
+| **40–60 evaluation cases** | Append directly into `data/evaluation_cases.jsonl` | `.jsonl` (must match `src/schemas.py`) | `data/evaluation_cases.jsonl` *(currently 15 cases)* |
+| **Additional evaluator annotations** | Add new files like `data/evaluator_3.jsonl` (or `data/human_gold.jsonl`) | `.jsonl` | `data/evaluator_1.jsonl`, `data/evaluator_2.jsonl` |
+| **Hugging Face dataset publishing** | Create `data/hf_dataset/` or `scripts/publish_hf.py` + `DATASET_CARD.md` | `.jsonl` / `.parquet` + `.md` (HF YAML frontmatter) | `data/evaluation_cases.jsonl` + `golden_eval_calibration.jsonl` |
+| **Label Studio integration** | Add `label-studio/` folder with labeling config XML + export JSON | `.xml` (UI config), `.json` / `.jsonl` (tasks & exports) | `rubrics/evaluation_rubric.json` |
+| **Local model candidate-response generation** | Add `src/generate_candidates.py` (calling Ollama locally) → `data/generated_cases.jsonl` | `.py` + `.jsonl` | `data/evaluation_cases.jsonl` + Ollama `llama3.2` |
+| **RAG factuality evaluation** | Extend `data/evaluation_cases.jsonl` (add `retrieved_chunks`) + `rubrics/rag_rubric.json` & `src/schemas.py` | `.jsonl`, `.json`, `.py` | `rubrics/evaluation_rubric.json`, `src/schemas.py` |
+| **Citation correctness evaluation** | Extend `src/schemas.py` (`citations`, `supported_citations`) + add test cases in `data/` | `.jsonl`, `.py` | `src/schemas.py`, `src/score_evaluations.py` |
+| **Multilingual response evaluation** | Add `language` field (e.g., `nl`, `de`, `hi`, `en`) in `data/evaluation_cases.jsonl` or `data/evaluation_cases_<lang>.jsonl` | `.jsonl` (UTF-8) | `data/evaluation_cases.jsonl` |
 
 ---
 
